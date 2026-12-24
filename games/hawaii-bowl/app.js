@@ -133,6 +133,7 @@ table('t_coaching', 'coaching', [{k: 'team', abbr: true}, {k: 'coach'}, {k: 'rol
 table('t_calibration', 'calibration', [{k: 'team', abbr: true}, {k: 'measure'}, {k: 'model', f: 'n1'}, {k: 'actual', f: 'n1'}, {k: 'diff', f: 'signed'}]);
 table('t_assumptions', 'assumptions', [{k: 'setting'}, {k: 'value', right: true}]);
 table('t_in_engine', 'in_engine', [{k: 'setting'}, {k: 'value', right: true}]);
+table('t_in_engine_team', 'in_engine_team', [{k: 'setting'}, {k: 'a', right: true}, {k: 'b', right: true}, {k: 'fbs', right: true}]);
 
 // Side-by-side team comparison: stat label, then one column per team, with optional group rows.
 function cmpTable(name, id, o) {

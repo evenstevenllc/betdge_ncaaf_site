@@ -205,3 +205,4 @@
 
 .nob-btn-sm { margin-left: auto; padding: 1px 8px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 @media print { .nob-btn-sm { display: none; } }
+.nob-table-gap { margin-top: var(--cds-gap-lg); }

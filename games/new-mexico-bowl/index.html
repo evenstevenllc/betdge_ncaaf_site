@@ -790,9 +790,18 @@
         <details class="nob-card nob-details" id="card-in-engine">
           <summary class="nob-h3 nob-sum">Engine settings</summary>
           <div class="nob-scroll">
-            <table class="nob-table nob-cmp" data-source="in_engine" data-row-key="key">
+            <table class="nob-table nob-cmp" id="tbl-engine-team" data-source="in_engine_team" data-row-key="key">
               <thead><tr>
-                <th data-field="setting">Setting</th>
+                <th data-field="setting">By team</th>
+                <th class="nob-r" data-field="a">WYO</th>
+                <th class="nob-r" data-field="b">TULN</th>
+                <th class="nob-r" data-field="fbs">FBS</th>
+              </tr></thead>
+              <tbody data-draw="t_in_engine_team"></tbody>
+            </table>
+            <table class="nob-table nob-cmp nob-table-gap" data-source="in_engine" data-row-key="key">
+              <thead><tr>
+                <th data-field="setting">Both teams</th>
                 <th class="nob-r" data-field="value">Value</th>
               </tr></thead>
               <tbody data-draw="t_in_engine"></tbody>
@@ -886,7 +895,7 @@
 
 </div></main>
 <footer class="site-foot">Model output from pre-game snapshots, not betting advice. Not updated during games.</footer>
-<script>window.SITE = {"game": "new-mexico-bowl", "datasets": ["assumptions", "box", "calibration", "coaching", "defenders", "headline", "in_engine", "in_matchup", "in_rates", "in_stats", "margin_dist", "news", "outcomes", "player_history", "qbs", "receivers", "rushers", "scenarios", "sensitivity", "sim_config", "sim_summary", "site", "total_dist", "units"], "scripts": ["game.js", "app.js", "sim.js", "whatif.js"]};</script>
+<script>window.SITE = {"game": "new-mexico-bowl", "datasets": ["assumptions", "box", "calibration", "coaching", "defenders", "headline", "in_engine", "in_engine_team", "in_matchup", "in_rates", "in_stats", "margin_dist", "news", "outcomes", "player_history", "qbs", "receivers", "rushers", "scenarios", "sensitivity", "sim_config", "sim_summary", "site", "total_dist", "units"], "scripts": ["game.js", "app.js", "sim.js", "whatif.js"]};</script>
 <script src="../../assets/d3.min.js"></script>
 <script src="../../assets/runtime.js"></script>
 </body>
