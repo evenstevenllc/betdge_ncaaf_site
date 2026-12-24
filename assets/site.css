@@ -61,7 +61,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .site-error { color: var(--color-bad); }
 .dash-skeleton { opacity: 0.45; }
 .site-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.site-hub { max-width: 760px; }
+.site-hub { max-width: 980px; }
 .hub-date { margin: 8px 2px 10px; font-size: var(--cds-font-size-caption); font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--color-fg-muted); }
 .hub-list { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; }
 /* sportsbook-style game card: one link, two team rows, three markets */
@@ -96,3 +96,19 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .bk-fmt button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
 @media (max-width: 520px) { .bk-name { display: none; } .bk-abbr { display: inline; } }
 @media (max-width: 420px) { .bk { padding: 10px 10px 12px; } .bk-grid { grid-template-columns: minmax(0, 1fr) auto repeat(3, minmax(56px, 1fr)); gap: 5px; } .bk-team, .bk-pts { font-size: 14px; } .bk-pts { padding: 0 3px; } }
+/* home card: markets on the left, kickoff weather on the right (under the markets on narrow screens) */
+.bk-body { display: flex; align-items: stretch; gap: 18px; }
+.bk-grid { flex: 1 1 auto; min-width: 0; }
+.bk-wx { flex: none; width: 176px; display: flex; flex-direction: column; gap: 3px; padding-left: 18px; border-left: 1px solid var(--color-border-line); font-size: 13px; color: var(--color-fg-muted); }
+.bk-wx .bk-colhead { margin-bottom: 6px; }
+.bk-wx-main { display: flex; align-items: baseline; gap: 8px; color: var(--color-fg); }
+.bk-wx-main b { font-size: 22px; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bk-wx-sky { font-size: 14px; font-weight: 600; }
+.bk-wx-line { font-variant-numeric: tabular-nums; }
+.bk-wx-city { margin-top: auto; padding-top: 4px; }
+.bk-wx-off .bk-wx-main b { color: var(--color-fg-muted); font-weight: 500; }
+@media (max-width: 760px) {
+  .bk-body { flex-direction: column; gap: 10px; }
+  .bk-wx { width: auto; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 9px 0 0; border-left: 0; border-top: 1px solid var(--color-border-line); }
+  .bk-wx .bk-colhead { margin: 0; } .bk-wx-main b { font-size: 15px; } .bk-wx-sky { font-size: 13px; } .bk-wx-city { margin: 0 0 0 auto; padding: 0; }
+}

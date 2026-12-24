@@ -2,4 +2,4 @@
 
 Published site for the NCAAF Model game dashboards. Built from the private model repository; do not edit by hand.
 
-Model output from pre-game snapshots, not betting advice. Not updated during games.
+Pre-game snapshots. Not updated during games.
