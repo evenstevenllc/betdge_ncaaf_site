@@ -1,0 +1,1 @@
+{"rows":[{"key":"win","metric":"UTSA win %","simulator":32.7,"market":24.1,"gap":8.6},{"key":"bwin","metric":"AF win %","simulator":67.3,"market":75.9,"gap":-8.6},{"key":"spread","metric":"UTSA margin","simulator":-7.0,"market":-10.0,"gap":3.0},{"key":"total","metric":"Total","simulator":50.8,"market":54.5,"gap":-3.7}]}
