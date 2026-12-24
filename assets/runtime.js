@@ -62,7 +62,7 @@
   }
 
   var dash = {
-    colors: ['#2f6fd0', '#d9730d', '#2f9e77', '#8e5bd0', '#c2415b', '#6b7280'],
+    colors: ['var(--team-a)', 'var(--team-b)', 'var(--series-3)', 'var(--series-4)', 'var(--color-fg-muted)'],
     data: function (id) {
       if (calcs[id]) {
         var ins = calcs[id].inputs.map(function (i) { return dash.data(i); });

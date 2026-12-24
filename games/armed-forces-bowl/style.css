@@ -178,3 +178,7 @@
 .nob-textin { width: 180px; max-width: 100%; font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background-color: var(--color-bg); color: var(--color-fg); }
 .nob-btn:disabled { opacity: 0.45; cursor: default; }
 @media print { .nob-savebar { display: none; } }
+
+/* a hidden bar or view stays hidden; stacked cards inside a view keep their spacing */
+.nob-savebar[hidden], [data-view][hidden] { display: none; }
+[data-view] { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }

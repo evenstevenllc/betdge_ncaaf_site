@@ -1,0 +1,29 @@
+/* Loaded after each game's own stylesheet. Colour is kept for meaning only (the two teams and player status);
+   tabs, buttons, sliders and other controls are monochrome so no colour means two things. */
+#dash-root .nob-title { font-weight: 700; letter-spacing: -0.02em; }
+#dash-root .nob-big { font-weight: 600; letter-spacing: -0.02em; }
+#dash-root .nob-score-num, #dash-root .nob-count-num { font-weight: 600; letter-spacing: -0.01em; }
+#dash-root .nob-card { border: 0; border-radius: 12px; }
+#dash-root .nob-h3, #dash-root .nob-cardhead, #dash-root .nob-details[open] > .nob-sum { border-bottom: 1px solid var(--color-border-line); }
+#dash-root .nob-cardhead .nob-h3 { border: 0; }
+#dash-root .nob-h3, #dash-root .nob-kpi-label { color: var(--color-fg-muted); }
+#dash-root .nob-tab { border-radius: 0; }
+/* status: solid capsules, always with a text label */
+#dash-root .nob-pill { border: 0; padding: 2px 9px; font-weight: 600; color: var(--on-status); }
+#dash-root .nob-pill-out { background: var(--color-bad); }
+#dash-root .nob-pill-uncertain { background: var(--color-warn); }
+#dash-root .nob-pill-in { background: var(--color-ok); }
+#dash-root .nob-pill-flag { background: var(--color-fg-muted); }
+/* segmented controls */
+#dash-root .nob-seg { border: 0; background: var(--ctl-track); padding: 2px; gap: 2px; border-radius: 9px; overflow: visible; }
+#dash-root .nob-segbtn, #dash-root .nob-linbtn, #dash-root .nob-fmtbtn { background: transparent; border: 0; border-radius: 7px; color: var(--color-fg); }
+#dash-root .nob-segbtn[aria-pressed="true"], #dash-root .nob-linbtn[aria-pressed="true"], #dash-root .nob-fmtbtn[aria-pressed="true"] { background: var(--ctl-raised); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
+/* buttons, chips, fields */
+#dash-root .nob-btn { border: 0; background-color: var(--ctl-track); border-radius: 8px; font-weight: 500; }
+#dash-root .nob-btn:hover:not(:disabled) { background-color: var(--ctl-track-hover); }
+#dash-root .nob-savechip { border: 0; background-color: var(--ctl-track); border-radius: 999px; box-shadow: none; }
+#dash-root .nob-savechip[aria-pressed="true"] { background-color: var(--color-fg); color: var(--color-panel); box-shadow: none; }
+#dash-root .nob-chip { border: 0; background-color: var(--color-bg); border-radius: 10px; }
+#dash-root .nob-chip[aria-pressed="true"] { background-color: var(--color-panel); box-shadow: inset 0 0 0 2px var(--color-fg); }
+#dash-root .nob-textin, #dash-root .nob-numin { border: 0; background-color: var(--color-bg); border-radius: 8px; }
+#dash-root .nob-check, #dash-root .nob-slider { border-bottom-color: var(--cds-chart-grid); }

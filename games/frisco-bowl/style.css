@@ -201,3 +201,7 @@
 
 .nob-btn-sm { margin-left: auto; padding: 1px 8px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 @media print { .nob-btn-sm { display: none; } }
+
+/* a hidden bar or view stays hidden; stacked cards inside a view keep their spacing */
+.nob-savebar[hidden], [data-view][hidden] { display: none; }
+[data-view] { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
