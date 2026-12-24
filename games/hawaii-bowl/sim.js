@@ -94,7 +94,7 @@
     deff.ypcmp *= 1 - tw.passD / 100;
     qbs.forEach((e) => { e[1].ypcmp *= 1 + tw.passO / 100; });
     off.qbs = qbs;
-    return {off, deff, rz_off: t.rz_off || 1, rz_def: t.rz_def || 1, punt_net: t.punt_net, xp: t.xp, go: t.go || 1};
+    return {off, deff, rz_off: t.rz_off || 1, rz_def: t.rz_def || 1, punt_net: t.punt_net, xp: t.xp, go: t.go || 1, eng: t.eng || {}};
   }
 
   function matchup(cfg, oT, dT, eff) {
@@ -108,7 +108,7 @@
       scramble: q.scramble, scr_ypc: q.scr_ypc * eff,
     }]);
     return {ypc: o.ypc * d.ypc / F.ypc * eff, fum: o.fum * d.fum / F.fum, pass_rate: o.pass_rate, qbs,
-      rz: oT.rz_off * dT.rz_def, punt_net: oT.punt_net, xp: oT.xp, go: oT.go};
+      rz: oT.rz_off * dT.rz_def, punt_net: oT.punt_net, xp: oT.xp, go: oT.go, ...(oT.eng || {})};
   }
 
   // ---------- one game ----------
@@ -117,10 +117,9 @@
     const score = [0, 0];
     let lastType = '';
     const st = [0, 1].map(() => ({plays: 0, rush: 0, rush_yds: 0, att: 0, comp: 0, pass_yds: 0, sacks: 0, to: 0, td: 0, fg: 0}));
-    const RUN_EX = Math.exp(E.RUN_SIGMA * E.RUN_SIGMA / 2);
-    const CMP_EX = Math.exp(E.CMP_SIGMA * E.CMP_SIGMA / 2);
-    const runYards = (mean) => Math.round((mean * E.RUN_CAL + E.RUN_SHIFT) / RUN_EX * Math.exp(r.gauss(0, E.RUN_SIGMA)) - E.RUN_SHIFT);
-    const catchYards = (mean) => Math.round((mean * E.CMP_CAL + E.CMP_SHIFT) / CMP_EX * Math.exp(r.gauss(0, E.CMP_SIGMA)) - E.CMP_SHIFT);
+    const PEN = ((m[0].pen || 1) + (m[1].pen || 1)) / 2;      // penalty rate for this game, relative to the base
+    const runYards = (mean, sg) => { const sd = sg || E.RUN_SIGMA; return Math.round((mean * E.RUN_CAL + E.RUN_SHIFT) / Math.exp(sd * sd / 2) * Math.exp(r.gauss(0, sd)) - E.RUN_SHIFT); };
+    const catchYards = (mean, sg) => { const sd = sg || E.CMP_SIGMA; return Math.round((mean * E.CMP_CAL + E.CMP_SHIFT) / Math.exp(sd * sd / 2) * Math.exp(r.gauss(0, sd)) - E.CMP_SHIFT); };
     const pickQb = (pos) => {
       const qbs = m[pos].qbs;
       if (qbs.length === 1) return qbs[0][1];
@@ -143,7 +142,7 @@
           return [r.u() < E.SACK_FUM ? 3 : 0, -loss, true];
         }
         if (x < qb.sack + qb.scramble) {
-          const y = Math.min(runYards(qb.scr_ypc), ytg);
+          const y = Math.min(runYards(qb.scr_ypc, mm.run_sigma), ytg);
           lastType = 'scramble';
           s.rush += 1; s.rush_yds += y;
           return [r.u() < mm.fum * E.FUM_CAL ? 3 : 0, y, true];
@@ -155,13 +154,13 @@
         if (x < qb.intr * longY) return [2, 0, false];
         const comp = Math.min(0.92, qb.comp * (ytg <= 10 ? E.RZ_COMP : 1) * fin);
         if (x < qb.intr * longY + comp) {
-          const y = Math.min(catchYards(qb.ypcmp), ytg);
+          const y = Math.min(catchYards(qb.ypcmp, mm.cmp_sigma), ytg);
           s.comp += 1; s.pass_yds += y;
           return [r.u() < mm.fum * E.FUM_CAL ? 3 : 0, y, true];
         }
         return [1, 0, false];
       }
-      const y = Math.min(runYards(mm.ypc * (dist <= 2 ? E.SHORT_RUN : 1) * rzRun * fin), ytg);
+      const y = Math.min(runYards(mm.ypc * (dist <= 2 ? E.SHORT_RUN : 1) * rzRun * fin, mm.run_sigma), ytg);
       lastType = 'run';
       s.rush += 1; s.rush_yds += y;
       return [r.u() < mm.fum * E.FUM_CAL ? 3 : 0, y, true];
@@ -180,7 +179,7 @@
       if (half === 1 && clock <= 120) p += 0.20;
       return clamp(p, 0.05, 0.95);
     };
-    const fgGood = (ytg) => r.u() < 1 / (1 + Math.exp((ytg + 17 - 51) / 6.5));
+    const fgGood = (ytg, pos) => { const k = (pos != null && m[pos].fg_mult) || 1; const pr = k / (1 + Math.exp((ytg + 17 - (E.FG_MID || 51)) / (E.FG_SCALE || 6.5))); return r.u() < (k === 1 ? pr : Math.min(0.99, pr)); };
     const fourth = (pos, ytg, dist, diff, clock, half) => {
       const x = r.u();
       const g = m[pos].go;
@@ -189,23 +188,15 @@
         if (clock <= 180 || ytg <= 60 || dist <= 4) return 'go';
       }
       if (half === 2 && clock <= 1200 && diff <= -14 && dist <= 5 && ytg <= 65) return 'go';
-      if (ytg <= 35) {
-        if (dist === 1) return x < Math.min(0.95, 0.55 * g) ? 'go' : 'fg';
-        if (dist === 2) return x < Math.min(0.95, 0.30 * g) ? 'go' : 'fg';
-        return 'fg';
+      // ENGINE2: by field position, then by distance, the chance an average team goes for it
+      const T = E.GO_TABLE || [[35, [[1, 0.55], [2, 0.30]], 'fg'], [45, [[3, 0.70], [6, 0.30]], 'punt'], [60, [[1, 0.60], [2, 0.35], [4, 0.10]], 'punt'], [80, [[1, 0.25]], 'punt']];
+      const gg = (E.GO_BASE || 1) * g;
+      for (const [ymax, steps, alt] of T) {
+        if (ytg <= ymax) {
+          for (const [dmax, pGo] of steps) if (dist <= dmax) return x < Math.min(0.95, pGo * gg) ? 'go' : alt;
+          return alt;
+        }
       }
-      if (ytg <= 45) {
-        if (dist <= 3) return x < Math.min(0.95, 0.70 * g) ? 'go' : 'punt';
-        if (dist <= 6) return x < Math.min(0.95, 0.30 * g) ? 'go' : 'punt';
-        return 'punt';
-      }
-      if (ytg <= 60) {
-        if (dist === 1) return x < Math.min(0.95, 0.60 * g) ? 'go' : 'punt';
-        if (dist === 2) return x < Math.min(0.95, 0.35 * g) ? 'go' : 'punt';
-        if (dist <= 4) return x < Math.min(0.95, 0.10 * g) ? 'go' : 'punt';
-        return 'punt';
-      }
-      if (dist === 1 && ytg <= 80) return x < Math.min(0.95, 0.25 * g) ? 'go' : 'punt';
       return 'punt';
     };
     const afterTd = (pos, clock, half, why) => {
@@ -221,7 +212,7 @@
       const rec = 1 - kicker;
       const diff = score[kicker] - score[rec];
       if (half === 2 && clock <= 240 && diff >= -16 && diff < 0) return r.u() < 0.15 ? [kicker, 53, 3] : [rec, 52, 3];
-      if (r.u() < 0.55) return [rec, 75, 0];
+      if (r.u() < (m[kicker].touchback != null ? m[kicker].touchback : (E.TOUCHBACK || 0.55))) return [rec, 75, 0];
       if (r.u() < 0.006) { score[rec] += 7; if (log) log.push(['T', rec, 7, 'kr', half, clock]); return kickoff(rec, clock, half); }
       return [rec, Math.round(100 - clamp(r.gauss(25.5, 8), 8, 60)), 6];
     };
@@ -243,15 +234,15 @@
         const diff = score[pos] - score[1 - pos];
         if (half === 2 && diff > 0 && clock <= 30 * (4 - down)) { if (log) log.push(['E', pos]); break; }
         if (clock <= 16 && ytg <= 35 && (half === 1 || (diff >= -3 && diff <= 0))) {
-          const good = fgGood(ytg);
+          const good = fgGood(ytg, pos);
           if (good) { score[pos] += 3; st[pos].fg += 1; }
           if (log) log.push(['F', pos, ytg, good, half, clock]);
           break;
         }
         const x = r.u();
-        if (x < 0.030) { const pen = Math.min(5, Math.floor((100 - ytg) / 2)); ytg += pen; dist += pen; if (log) log.push(['X', pos, -pen, ytg]); continue; }
-        if (x < 0.045) { const pen = Math.min(10, Math.floor((100 - ytg) / 2)); ytg += pen; dist += pen; clock -= 8; if (log) log.push(['X', pos, -pen, ytg]); continue; }
-        if (x < 0.080) {
+        if (x < 0.030 * PEN) { const pen = Math.min(5, Math.floor((100 - ytg) / 2)); ytg += pen; dist += pen; if (log) log.push(['X', pos, -pen, ytg]); continue; }
+        if (x < 0.045 * PEN) { const pen = Math.min(10, Math.floor((100 - ytg) / 2)); ytg += pen; dist += pen; clock -= 8; if (log) log.push(['X', pos, -pen, ytg]); continue; }
+        if (x < 0.080 * PEN) {
           const was = ytg;
           if (r.u() < 0.5) {
             const pen = Math.min(5, Math.floor(ytg / 2));
@@ -269,7 +260,7 @@
           const choice = fourth(pos, ytg, dist, diff, clock, half);
           if (choice === 'fg') {
             clock -= 5;
-            const good = fgGood(ytg);
+            const good = fgGood(ytg, pos);
             if (log) log.push(['F', pos, ytg, good, half, clock]);
             if (good) {
               score[pos] += 3; st[pos].fg += 1;
@@ -290,14 +281,14 @@
         const kind = res[0]; const yards = res[1];
         const hurry = (clock <= 120 && (half === 1 || diff <= 0)) || (half === 2 && clock <= 300 && diff < 0);
         const milk = half === 2 && clock <= 360 && diff > 0;
-        clock -= !res[2] ? 6 : hurry ? 15 : milk ? 40 : tempo;
+        clock -= !res[2] ? 6 : hurry ? 15 : milk ? 40 : tempo * (m[pos].tempo_k || 1);
         if (log) log.push(['S', pos, down, dist, ytg, lastType, yards, kind, half, clock]);
         if (kind === 2) {
           st[pos].to += 1;
           const air = Math.min(ytg, Math.max(0, r.gauss(12, 8)));
           const spot = ytg - air;
           const nw = spot <= 0 ? 80 : 100 - spot - r.expo(9);
-          if (nw <= 0 || r.u() < 0.03) {
+          if (nw <= 0 || r.u() < (E.PICK6 != null ? E.PICK6 : 0.03)) {
             afterTd(1 - pos, clock, half, 'int');
             k = kickoff(1 - pos, clock, half); pos = k[0]; ytg = k[1]; clock -= k[2];
           } else { pos = 1 - pos; ytg = Math.round(Math.min(99, nw)); }
@@ -308,7 +299,7 @@
         if (kind === 3) {
           st[pos].to += 1;
           ytg = clamp(ytg, 1, 99);
-          if (r.u() < 0.04) {
+          if (r.u() < (E.FUM6 != null ? E.FUM6 : 0.04)) {
             afterTd(1 - pos, clock, half, 'fum');
             k = kickoff(1 - pos, clock, half); pos = k[0]; ytg = k[1]; clock -= k[2];
           } else { pos = 1 - pos; ytg = 100 - ytg; }
@@ -338,7 +329,7 @@
       for (;;) {
         if (down === 4) {
           const mustTd = need !== null && need > 3;
-          if (!mustTd && !(dist <= 1 && r.u() < 0.3)) return fgGood(ytg) ? 3 : 0;
+          if (!mustTd && !(dist <= 1 && r.u() < 0.3)) return fgGood(ytg, pos) ? 3 : 0;
         }
         const res = play(pos, ytg, dist, passProb(pos, down, dist, 0, 1800, 1), qb);
         if (res[0] >= 2) return 0;
