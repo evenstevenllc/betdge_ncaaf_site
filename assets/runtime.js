@@ -104,7 +104,7 @@
   function get(url, type) {
     return new Promise(function (resolve, reject) {
       var x = new XMLHttpRequest();
-      x.open('GET', url);
+      x.open('GET', url + (site.v ? '?v=' + site.v : ''));      // build stamp: never an old cached copy with a new page
       x.onload = function () { if (x.status >= 200 && x.status < 300) resolve(x.responseText); else reject(new Error(url + ' ' + x.status)); };
       x.onerror = function () { reject(new Error(url)); };
       x.send();
