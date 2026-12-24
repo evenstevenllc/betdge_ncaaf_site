@@ -60,10 +60,32 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .site-foot { max-width: 1180px; margin: 0 auto; padding: 20px 16px 32px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .site-error { color: var(--color-bad); }
 .dash-skeleton { opacity: 0.45; }
-.hub-title { font-size: var(--cds-font-size-title); font-weight: 700; letter-spacing: -0.02em; margin: 8px 0 16px; }
-.hub-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.hub-card { display: block; padding: 14px 16px; background: var(--color-panel); border-radius: 12px; text-decoration: none; color: var(--color-fg); }
-.hub-card:hover { background: var(--ctl-raised); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1); }
-.hub-card b { display: block; font-size: var(--cds-font-size-heading); letter-spacing: -0.01em; }
-.hub-card span { display: block; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: 2px; }
-.hub-card .hub-model { color: var(--color-fg); font-size: var(--cds-font-size-body); margin-top: 8px; font-variant-numeric: tabular-nums; }
+.site-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.site-hub { max-width: 760px; }
+.hub-date { margin: 8px 2px 10px; font-size: var(--cds-font-size-caption); font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--color-fg-muted); }
+.hub-list { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; }
+/* sportsbook-style game card: one link, two team rows, three markets */
+.bk { display: block; padding: 12px 14px 14px; background: var(--color-panel); border-radius: 14px; text-decoration: none; color: var(--color-fg); }
+.bk:hover { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
+.bk:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.bk-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.bk-event { font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+.bk-time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bk-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto repeat(3, minmax(62px, 92px)); gap: 6px; align-items: center; }
+.bk-colhead { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-fg-muted); text-align: center; }
+.bk-colhead-l { text-align: left; }
+.bk-team { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 15px; }
+.bk-team b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-abbr { display: none; }
+.bk-colhead { white-space: nowrap; }
+.bk-sw { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.bk-pts { padding: 0 6px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.bk-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 46px; padding: 4px 2px; background: var(--color-bg); border-radius: 8px; font-variant-numeric: tabular-nums; }
+.bk-cell small { font-size: 11px; line-height: 1.3; color: var(--color-fg-muted); white-space: nowrap; }
+.bk-cell b { font-size: 15px; line-height: 1.25; font-weight: 700; }
+.bk-fmt { display: inline-flex; gap: 2px; padding: 2px; background: var(--ctl-track); border-radius: 9px; }
+.bk-fmt button { appearance: none; border: 0; background: transparent; color: var(--color-fg); font: inherit; font-size: var(--cds-font-size-caption); font-weight: 500; padding: 4px 12px; border-radius: 7px; cursor: pointer; }
+.bk-fmt button[aria-pressed="true"] { background: var(--ctl-raised); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); font-weight: 600; }
+.bk-fmt button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+@media (max-width: 520px) { .bk-name { display: none; } .bk-abbr { display: inline; } }
+@media (max-width: 420px) { .bk { padding: 10px 10px 12px; } .bk-grid { grid-template-columns: minmax(0, 1fr) auto repeat(3, minmax(56px, 1fr)); gap: 5px; } .bk-team, .bk-pts { font-size: 14px; } .bk-pts { padding: 0 3px; } }
