@@ -1,0 +1,1 @@
+{"rows":[{"key":"win","metric":"MRSH win %","simulator":56.9,"market":59.8,"gap":-2.9},{"key":"bwin","metric":"CMU win %","simulator":43.1,"market":40.2,"gap":2.9},{"key":"spread","metric":"MRSH margin","simulator":3.0,"market":3.5,"gap":-0.5},{"key":"total","metric":"Total","simulator":43.3,"market":46.5,"gap":-3.2}]}

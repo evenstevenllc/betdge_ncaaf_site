@@ -1,0 +1,1 @@
+{"rows":[{"key":"win","metric":"USC win %","simulator":43.0,"market":51.7,"gap":-8.7},{"key":"bwin","metric":"MISS win %","simulator":57.0,"market":48.3,"gap":8.7},{"key":"spread","metric":"USC margin","simulator":-3.0,"market":1.5,"gap":-4.5},{"key":"total","metric":"Total","simulator":59.9,"market":62.5,"gap":-2.6}]}

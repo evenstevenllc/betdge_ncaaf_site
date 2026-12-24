@@ -1,0 +1,1 @@
+{"rows":[{"key":"win","metric":"ECU win %","simulator":18.2,"market":16.5,"gap":1.7},{"key":"bwin","metric":"SC win %","simulator":81.8,"market":83.5,"gap":-1.7},{"key":"spread","metric":"ECU margin","simulator":-14.0,"market":-14.5,"gap":0.5},{"key":"total","metric":"Total","simulator":47.1,"market":46.5,"gap":0.6}]}

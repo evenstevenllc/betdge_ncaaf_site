@@ -1,0 +1,1 @@
+{"rows":[{"key":"win","metric":"HOU win %","simulator":30.0,"market":40.9,"gap":-10.9},{"key":"bwin","metric":"ORE win %","simulator":70.0,"market":59.1,"gap":10.9},{"key":"spread","metric":"HOU margin","simulator":-7.0,"market":-3.5,"gap":-3.5},{"key":"total","metric":"Total","simulator":58.8,"market":56.5,"gap":2.3}]}

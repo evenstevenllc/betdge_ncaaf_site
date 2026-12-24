@@ -1,0 +1,1 @@
+{"rows":[{"key":"win","metric":"PSU win %","simulator":30.7,"market":42.0,"gap":-11.3},{"key":"bwin","metric":"UK win %","simulator":69.3,"market":58.0,"gap":11.3},{"key":"spread","metric":"PSU margin","simulator":-7.0,"market":-3.5,"gap":-3.5},{"key":"total","metric":"Total","simulator":45.0,"market":45.5,"gap":-0.5}]}

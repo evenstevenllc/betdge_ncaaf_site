@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%231e6ef4%27/%3E%3C/svg%3E">
+<title>James Madison vs Pittsburgh · NCAAF Model</title>
+<link rel="stylesheet" href="../../assets/site.css?v=20261224080558">
+<link rel="stylesheet" href="style.css?v=20261224080558">
+<link rel="stylesheet" href="../../assets/theme.css?v=20261224080558">
+<style>:root { --team-a: #450084; --team-b: #C48700; } @media (prefers-color-scheme: dark) { :root { --team-a: #8F14FF; --team-b: #FFB81C; } }</style>
+</head>
+<body>
+<header class="site-bar"><a class="site-name" href="../../">NCAAF Model</a><label class="site-pick">Game <select id="site-game"><option value="new-mexico-bowl">Wyoming vs Tulane</option><option value="hawaii-bowl">San Diego State vs UNLV</option><option value="pinstripe-bowl">Virginia vs Northwestern</option><option value="fenway-bowl" selected>James Madison vs Pittsburgh</option><option value="dukes-mayo-bowl">Illinois vs North Carolina</option><option value="68-ventures-bowl">Marshall vs Central Michigan</option><option value="cactus-bowl">Minnesota vs UCF</option><option value="military-bowl">Army vs Virginia Tech</option><option value="holiday-bowl">Duke vs Arizona</option><option value="birmingham-bowl">East Carolina vs South Carolina</option><option value="pop-tarts-bowl">Oklahoma State vs Clemson</option><option value="alamo-bowl">Houston vs Oregon</option><option value="gator-bowl">Louisville vs Auburn</option><option value="music-city-bowl">Penn State vs Kentucky</option><option value="fiesta-bowl">Miami vs Utah</option><option value="reliaquest-bowl">Florida vs Nebraska</option><option value="sun-bowl">SMU vs UCLA</option><option value="las-vegas-bowl">USC vs Ole Miss</option><option value="texas-bowl">Baylor vs Missouri</option><option value="cotton-bowl">Notre Dame vs Iowa</option><option value="peach-bowl">Georgia vs BYU</option><option value="rose-bowl">Wake Forest vs Texas</option><option value="citrus-bowl">Oklahoma vs Wisconsin</option><option value="first-responder-bowl">Memphis vs Louisiana Tech</option><option value="arizona-bowl">Ohio vs North Dakota State</option><option value="liberty-bowl">Iowa State vs LSU</option><option value="new-orleans-bowl">Louisiana vs Jacksonville State</option><option value="armed-forces-bowl">UTSA vs Air Force</option><option value="poinsettia-bowl">Stanford vs Oregon State</option><option value="frisco-bowl">Liberty vs New Mexico</option></select></label></header>
+<main class="site-main"><div id="dash-root">
+<div class="nob">
+  <header class="nob-head" id="top">
+    <h1 class="nob-title">James Madison vs Pittsburgh</h1>
+    <p class="nob-kicker">Fenway Bowl · Dec 26, 2026 · 2:00 PM ET · Pre-game snapshot</p>
+  </header>
+
+  <nav class="nob-tabs" role="tablist" aria-label="Sections">
+    <button type="button" class="nob-tab is-on" role="tab" data-tab="overview" aria-controls="overview" aria-selected="true">Overview</button>
+    <button type="button" class="nob-tab" role="tab" data-tab="simulation" aria-controls="simulation" aria-selected="false" tabindex="-1">Simulation</button>
+    <button type="button" class="nob-tab" role="tab" data-tab="whatif" aria-controls="whatif" aria-selected="false" tabindex="-1">What-if</button>
+    <button type="button" class="nob-tab" role="tab" data-tab="odds" aria-controls="odds" aria-selected="false" tabindex="-1">Odds</button>
+    <button type="button" class="nob-tab" role="tab" data-tab="field" aria-controls="field" aria-selected="false" tabindex="-1">Field</button>
+    <button type="button" class="nob-tab" role="tab" data-tab="ratings" aria-controls="ratings" aria-selected="false" tabindex="-1">Ratings</button>
+    <button type="button" class="nob-tab" role="tab" data-tab="inputs" aria-controls="inputs" aria-selected="false" tabindex="-1">Inputs</button>
+    <button type="button" class="nob-tab" role="tab" data-tab="news" aria-controls="news" aria-selected="false" tabindex="-1">News</button>
+    <button type="button" class="nob-tab" role="tab" data-tab="method" aria-controls="method" aria-selected="false" tabindex="-1">Method</button>
+  </nav>
+
+  <!-- ============================ OVERVIEW ============================ -->
+  <section class="nob-section" id="overview" role="tabpanel" aria-label="Overview">
+    <h2 class="nob-h2">Overview</h2>
+    <div class="nob-savebar" data-sv-bar hidden>
+      <span class="nob-savelabel">Showing</span>
+      <div class="nob-savechips" data-draw="sv_chips" data-source="saves"></div>
+      <span class="nob-flag" data-sv-msg="unsaved" hidden>Unsaved changes</span>
+    </div>
+    <div data-view="pub">
+    <div class="nob-kpis">
+      <div class="nob-card nob-kpi" id="kpi-win" data-embeddable>
+        <p class="nob-kpi-label">JMU win %</p>
+        <p class="nob-big"><span class="dash-skeleton" data-draw="val" data-source="sim_summary" data-field="a_win_pct" data-row="0" data-fmt="pct">—</span></p>
+        <p class="nob-kpi-sub">Market <span data-draw="val" data-source="headline" data-field="market" data-where="key=win" data-fmt="pct">—</span></p>
+      </div>
+      <div class="nob-card nob-kpi" id="kpi-margin" data-embeddable>
+        <p class="nob-kpi-label">JMU margin</p>
+        <p class="nob-big"><span class="dash-skeleton" data-draw="val" data-source="sim_summary" data-field="margin_median" data-row="0" data-fmt="signed">—</span></p>
+        <p class="nob-kpi-sub">Market <span data-draw="val" data-source="headline" data-field="market" data-where="key=spread" data-fmt="signed">—</span></p>
+      </div>
+      <div class="nob-card nob-kpi" id="kpi-total" data-embeddable>
+        <p class="nob-kpi-label">Total</p>
+        <p class="nob-big"><span class="dash-skeleton" data-draw="val" data-source="sim_summary" data-field="total_mean" data-row="0" data-fmt="n1">—</span></p>
+        <p class="nob-kpi-sub">Market <span data-draw="val" data-source="headline" data-field="market" data-where="key=total" data-fmt="n1">—</span></p>
+      </div>
+      <div class="nob-card nob-kpi" id="kpi-score" data-embeddable>
+        <p class="nob-kpi-label">Score</p>
+        <p class="nob-score"><span class="nob-score-team">JMU</span> <span class="nob-score-num dash-skeleton" data-draw="val" data-source="sim_summary" data-field="a_pts" data-row="0" data-fmt="n1">—</span></p>
+        <p class="nob-score"><span class="nob-score-team">PITT</span> <span class="nob-score-num dash-skeleton" data-draw="val" data-source="sim_summary" data-field="b_pts" data-row="0" data-fmt="n1">—</span></p>
+      </div>
+    </div>
+
+    <div class="nob-card" id="card-compare" data-embeddable>
+      <h3 class="nob-h3">Model vs market</h3>
+      <div class="nob-scroll">
+        <table class="nob-table" data-source="headline" data-row-key="key">
+          <thead><tr>
+            <th data-field="metric">Measure</th>
+            <th class="nob-r" data-field="simulator">Sim</th>
+            <th class="nob-r" data-field="market">Market</th>
+            <th class="nob-r" data-field="gap">Sim − Mkt</th>
+          </tr></thead>
+          <tbody data-draw="t_headline"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="nob-grid2">
+      <div class="nob-card" id="card-margin" data-embeddable>
+        <h3 class="nob-h3">Margin distribution</h3>
+        <p class="nob-legend"><span class="nob-sw" data-c="0"></span>JMU wins <span class="nob-sw" data-c="1"></span>PITT wins</p>
+        <div class="nob-chart nob-chart-tall dash-skeleton" data-draw="chart_margin" data-source="margin_dist sim_summary headline"></div>
+        <p class="nob-foot">JMU -4.5 covers <span data-draw="val" data-source="sim_summary" data-field="a_cover_pct" data-row="0" data-fmt="pct">—</span> · PITT +4.5 covers <span data-draw="val" data-source="sim_summary" data-field="b_cover_pct" data-row="0" data-fmt="pct">—</span></p>
+      </div>
+      <div class="nob-card" id="card-outcomes" data-embeddable>
+        <h3 class="nob-h3">Outcome ranges</h3>
+        <div class="nob-chart dash-skeleton" data-draw="chart_outcomes" data-source="outcomes"></div>
+      </div>
+    </div>
+    </div>
+    <div data-view="sc" hidden>
+      <div class="nob-kpis">
+        <div class="nob-card nob-kpi" id="sc-win">
+          <p class="nob-kpi-label">JMU win %</p>
+          <p class="nob-big"><span class="dash-skeleton" data-sk="1" data-draw="wi_num" data-k="win">—</span></p>
+          <p class="nob-kpi-sub">Published <span data-draw="val" data-source="sim_summary" data-field="a_win_pct" data-row="0" data-fmt="pct">—</span> · Market <span data-draw="val" data-source="headline" data-field="market" data-where="key=win" data-fmt="pct">—</span></p>
+        </div>
+        <div class="nob-card nob-kpi" id="sc-margin">
+          <p class="nob-kpi-label">JMU margin</p>
+          <p class="nob-big"><span class="dash-skeleton" data-sk="1" data-draw="wi_num" data-k="median">—</span></p>
+          <p class="nob-kpi-sub">Published <span data-draw="val" data-source="sim_summary" data-field="margin_median" data-row="0" data-fmt="signed">—</span> · Market <span data-draw="val" data-source="headline" data-field="market" data-where="key=spread" data-fmt="signed">—</span></p>
+        </div>
+        <div class="nob-card nob-kpi" id="sc-total">
+          <p class="nob-kpi-label">Total</p>
+          <p class="nob-big"><span class="dash-skeleton" data-sk="1" data-draw="wi_num" data-k="total">—</span></p>
+          <p class="nob-kpi-sub">Published <span data-draw="val" data-source="sim_summary" data-field="total_mean" data-row="0" data-fmt="n1">—</span> · Market <span data-draw="val" data-source="headline" data-field="market" data-where="key=total" data-fmt="n1">—</span></p>
+        </div>
+        <div class="nob-card nob-kpi" id="sc-score">
+          <p class="nob-kpi-label">Score</p>
+          <p class="nob-score"><span class="nob-score-team">JMU</span> <span class="nob-score-num" data-draw="wi_num" data-k="ul">—</span></p>
+          <p class="nob-score"><span class="nob-score-team">PITT</span> <span class="nob-score-num" data-draw="wi_num" data-k="jsu">—</span></p>
+          <p class="nob-kpi-sub">Published <span data-draw="val" data-source="sim_summary" data-field="a_pts" data-row="0" data-fmt="n1">—</span> · <span data-draw="val" data-source="sim_summary" data-field="b_pts" data-row="0" data-fmt="n1">—</span></p>
+        </div>
+      </div>
+
+      <div class="nob-card" id="sc-compare">
+        <h3 class="nob-h3">Save vs market <span class="nob-flag" data-draw="wi_status">—</span></h3>
+        <div class="nob-scroll">
+          <table class="nob-table" data-source="headline" data-row-key="key">
+            <thead><tr>
+              <th data-field="metric">Measure</th>
+              <th class="nob-r">Save</th>
+              <th class="nob-r" data-field="simulator">Published</th>
+              <th class="nob-r" data-field="market">Market</th>
+              <th class="nob-r">Save − Mkt</th>
+            </tr></thead>
+            <tbody data-draw="sc_compare"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="nob-grid2">
+        <div class="nob-card" id="sc-margin-card">
+          <h3 class="nob-h3">Margin distribution</h3>
+          <p class="nob-legend"><span class="nob-sw" data-c="0"></span>JMU wins <span class="nob-sw" data-c="1"></span>PITT wins</p>
+          <div class="nob-chart nob-chart-tall dash-skeleton" data-draw="sc_margin"></div>
+          <p class="nob-foot">JMU -4.5 covers <span data-draw="wi_num" data-k="cover_mkt_a">—</span> · PITT +4.5 covers <span data-draw="wi_num" data-k="cover_mkt_b">—</span></p>
+        </div>
+        <div class="nob-card" id="sc-outcomes-card">
+          <h3 class="nob-h3">Outcome ranges</h3>
+          <div class="nob-chart dash-skeleton" data-draw="sc_outcomes"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SIMULATION ============================ -->
+  <section class="nob-section" id="simulation" role="tabpanel" aria-label="Simulation" hidden>
+    <h2 class="nob-h2">Simulation</h2>
+    <div class="nob-savebar" data-sv-bar hidden>
+      <span class="nob-savelabel">Showing</span>
+      <div class="nob-savechips" data-draw="sv_chips" data-source="saves"></div>
+      <span class="nob-flag" data-sv-msg="unsaved" hidden>Unsaved changes</span>
+    </div>
+    <div data-view="pub">
+    <div class="nob-card" id="card-total" data-embeddable>
+      <h3 class="nob-h3">Total distribution</h3>
+      <div class="nob-chart nob-chart-tall dash-skeleton" data-draw="chart_total" data-source="total_dist sim_summary headline"></div>
+      <p class="nob-foot">Over 51.5 <span data-draw="val" data-source="sim_summary" data-field="over_pct" data-row="0" data-fmt="pct">—</span> · Under <span data-draw="val" data-source="sim_summary" data-field="under_pct" data-row="0" data-fmt="pct">—</span></p>
+    </div>
+
+    <div class="nob-card" id="card-box" data-embeddable>
+      <h3 class="nob-h3">Box score</h3>
+      <div class="nob-scroll">
+        <table class="nob-table" data-source="box" data-row-key="key">
+          <thead><tr>
+            <th data-field="team">Team</th>
+            <th class="nob-r" data-field="points">Pts</th>
+            <th class="nob-r" data-field="plays">Plays</th>
+            <th class="nob-r" data-field="yards">Yds</th>
+            <th class="nob-r" data-field="ypp">Y/P</th>
+            <th class="nob-r" data-field="rush_att">Rush</th>
+            <th class="nob-r" data-field="rush_yds">Rush yds</th>
+            <th class="nob-r" data-field="comp">Cmp</th>
+            <th class="nob-r" data-field="att">Att</th>
+            <th class="nob-r" data-field="pass_yds">Pass yds</th>
+            <th class="nob-r" data-field="sacks">Sacks</th>
+            <th class="nob-r" data-field="turnovers">TO</th>
+            <th class="nob-r" data-field="third_pct">3rd %</th>
+            <th class="nob-r" data-field="rz_td_pct">RZ TD %</th>
+            <th class="nob-r" data-field="td">TD</th>
+            <th class="nob-r" data-field="fg">FG</th>
+          </tr></thead>
+          <tbody data-draw="t_box"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="nob-card" id="card-scenarios" data-embeddable>
+      <h3 class="nob-h3">Lineup impact</h3>
+      <div class="nob-scroll">
+        <table class="nob-table" data-source="scenarios" data-row-key="key">
+          <thead><tr>
+            <th data-field="lineup">Lineup</th>
+            <th class="nob-r" data-field="a_pts">JMU</th>
+            <th class="nob-r" data-field="b_pts">PITT</th>
+            <th class="nob-r" data-field="a_win_pct">JMU win %</th>
+            <th class="nob-r" data-field="margin">Margin</th>
+            <th class="nob-r" data-field="total">Total</th>
+            <th data-field="market_ref">Market</th>
+          </tr></thead>
+          <tbody data-draw="t_scenarios"></tbody>
+        </table>
+      </div>
+    </div>
+
+    </div>
+    <div data-view="sc" hidden>
+      <div class="nob-card" id="sc-total-card">
+        <h3 class="nob-h3">Total distribution</h3>
+        <div class="nob-chart nob-chart-tall dash-skeleton" data-draw="sc_total"></div>
+        <p class="nob-foot">Over 51.5 <span data-draw="wi_num" data-k="over_mkt">—</span> · Under <span data-draw="wi_num" data-k="under_mkt">—</span></p>
+      </div>
+
+      <div class="nob-card" id="sc-box">
+        <h3 class="nob-h3">Box score</h3>
+        <div class="nob-scroll">
+          <table class="nob-table">
+            <thead><tr><th>Team</th><th class="nob-r">Pts</th><th class="nob-r">Plays</th><th class="nob-r">Yds</th><th class="nob-r">Y/P</th><th class="nob-r">Rush</th><th class="nob-r">Pass</th><th class="nob-r">Sacks</th><th class="nob-r">TO</th></tr></thead>
+            <tbody data-draw="wi_box"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="nob-card" id="sc-lineup">
+        <h3 class="nob-h3">Lineup impact</h3>
+        <div class="nob-scroll">
+          <table class="nob-table" data-source="scenarios" data-row-key="key">
+            <thead><tr>
+              <th data-field="lineup">Lineup</th>
+              <th class="nob-r" data-field="a_pts">JMU</th>
+              <th class="nob-r" data-field="b_pts">PITT</th>
+              <th class="nob-r" data-field="a_win_pct">JMU win %</th>
+              <th class="nob-r" data-field="margin">Margin</th>
+              <th class="nob-r" data-field="total">Total</th>
+            </tr></thead>
+            <tbody data-draw="sc_lineup"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="nob-card" id="card-sens" data-embeddable>
+      <h3 class="nob-h3">Sensitivity <span class="nob-flag">published</span></h3>
+      <div class="nob-chart dash-skeleton" data-draw="chart_sens" data-source="sensitivity"></div>
+      <div class="nob-scroll">
+        <table class="nob-table" data-source="sensitivity" data-row-key="key">
+          <thead><tr>
+            <th data-field="scenario">Change</th>
+            <th class="nob-r" data-field="a_win_pct">JMU win %</th>
+            <th class="nob-r" data-field="win_change">vs base</th>
+            <th class="nob-r" data-field="margin">Margin</th>
+            <th class="nob-r" data-field="total">Total</th>
+          </tr></thead>
+          <tbody data-draw="t_sens"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ WHAT-IF ============================ -->
+  <section class="nob-section" id="whatif" role="tabpanel" aria-label="What-if" hidden>
+    <h2 class="nob-h2">What-if</h2>
+    <div class="nob-kpis" data-source="sim_config">
+      <div class="nob-card nob-kpi" id="wi-win">
+        <p class="nob-kpi-label">JMU win %</p>
+        <p class="nob-big"><span class="dash-skeleton" data-sk="1" data-draw="wi_num" data-k="win">—</span></p>
+        <p class="nob-kpi-sub">Base <span data-draw="wi_num" data-k="win_base">—</span> · <span data-draw="wi_num" data-k="win_delta">—</span></p>
+      </div>
+      <div class="nob-card nob-kpi" id="wi-margin">
+        <p class="nob-kpi-label">JMU margin</p>
+        <p class="nob-big"><span class="dash-skeleton" data-sk="1" data-draw="wi_num" data-k="margin">—</span></p>
+        <p class="nob-kpi-sub">Base <span data-draw="wi_num" data-k="margin_base">—</span> · <span data-draw="wi_num" data-k="margin_delta">—</span></p>
+      </div>
+      <div class="nob-card nob-kpi" id="wi-total">
+        <p class="nob-kpi-label">Total</p>
+        <p class="nob-big"><span class="dash-skeleton" data-sk="1" data-draw="wi_num" data-k="total">—</span></p>
+        <p class="nob-kpi-sub">Base <span data-draw="wi_num" data-k="total_base">—</span> · <span data-draw="wi_num" data-k="total_delta">—</span></p>
+      </div>
+      <div class="nob-card nob-kpi" id="wi-score">
+        <p class="nob-kpi-label">Score</p>
+        <p class="nob-score"><span class="nob-score-team">JMU</span> <span class="nob-score-num" data-draw="wi_num" data-k="ul">—</span></p>
+        <p class="nob-score"><span class="nob-score-team">PITT</span> <span class="nob-score-num" data-draw="wi_num" data-k="jsu">—</span></p>
+        <p class="nob-kpi-sub">Base <span data-draw="wi_num" data-k="ul_base">—</span> · <span data-draw="wi_num" data-k="jsu_base">—</span></p>
+      </div>
+    </div>
+
+    <div class="nob-wibar">
+      <span class="nob-wistatus" data-draw="wi_status">—</span>
+      <label class="nob-inline">Sims <select class="dash-select" data-wi="sims"><option value="2000">2,000</option><option value="10000" selected>10,000</option><option value="20000">20,000</option></select></label>
+      <button type="button" class="nob-btn" data-wi-reset>Reset all</button>
+    </div>
+
+    <div class="nob-card nob-savecard" id="wi-saves">
+      <div class="nob-savebar">
+        <span class="nob-savelabel">Saves</span>
+        <div class="nob-savechips" data-draw="sv_chips" data-source="saves"></div>
+      </div>
+      <div class="nob-savebar">
+        <input class="nob-textin" type="text" maxlength="40" placeholder="Name this save" aria-label="Save name" data-sv="name">
+        <button type="button" class="nob-btn" data-sv="save">Save</button>
+        <button type="button" class="nob-btn" data-sv="rename" disabled>Rename</button>
+        <button type="button" class="nob-btn" data-sv="delete" disabled>Delete</button>
+        <span class="nob-flag" data-sv-msg="unsaved" hidden>Unsaved changes</span>
+        <span class="nob-flag" data-sv-msg="failed" hidden>That wasn’t saved.</span>
+      </div>
+    </div>
+
+    <div class="nob-grid2">
+      <div class="nob-card" id="wi-players">
+        <h3 class="nob-h3"><span title="Chance to play">Players</span> <button type="button" class="nob-btn nob-btn-sm" data-wi-reset-card>Reset</button></h3>
+        <div class="nob-wicols nob-wicols-wide">
+          <div>
+            <p class="nob-wihead"><span class="nob-sw" data-c="0"></span>JMU</p>
+            <div class="nob-slider nob-slider-p nob-ends"><span></span><span></span><span></span><span class="nob-ends-l"><span>0%<br>out</span><span>100%<br>plays</span></span><span></span></div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="scott" aria-expanded="false">Michael Scott</button><span class="nob-pos">WR</span><span class="nob-stat" data-draw="wi_stat" data-key="n02" data-source="news" data-field="status" data-where="key=n02">—</span><input type="range" min="0" max="100" step="1" value="10" data-wi="p.scott" aria-label="Michael Scott, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.scott" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="scott" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="scott"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.scott"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.scott" data-unit="%">—</output></label>
+              </div>
+            </div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="weathersby" aria-expanded="false">Gannon Weathersby</button><span class="nob-pos">LB</span><span class="nob-stat" data-draw="wi_stat" data-key="n03" data-source="news" data-field="status" data-where="key=n03">—</span><input type="range" min="0" max="100" step="1" value="10" data-wi="p.weathersby" aria-label="Gannon Weathersby, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.weathersby" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="weathersby" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="weathersby"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.weathersby"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.weathersby" data-unit="%">—</output></label>
+              </div>
+            </div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="fox" aria-expanded="false">DJ Fox</button><span class="nob-pos">LT</span><span class="nob-stat" data-draw="wi_stat" data-key="n04" data-source="news" data-field="status" data-where="key=n04">—</span><input type="range" min="0" max="100" step="1" value="0" data-wi="p.fox" aria-label="DJ Fox, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.fox" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="fox" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="fox"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.fox"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.fox" data-unit="%">—</output></label>
+              </div>
+            </div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="mosley" aria-expanded="false">KD Mosley</button><span class="nob-pos">TE</span><span class="nob-stat" data-draw="wi_stat" data-key="n05" data-source="news" data-field="status" data-where="key=n05">—</span><input type="range" min="0" max="100" step="1" value="0" data-wi="p.mosley" aria-label="KD Mosley, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.mosley" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="mosley" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="mosley"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.mosley"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.mosley" data-unit="%">—</output></label>
+              </div>
+            </div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="pettaway" aria-expanded="false">George Pettaway</button><span class="nob-pos">RB</span><span class="nob-stat" data-draw="wi_stat" data-key="n06" data-source="news" data-field="status" data-where="key=n06">—</span><input type="range" min="0" max="100" step="1" value="50" data-wi="p.pettaway" aria-label="George Pettaway, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.pettaway" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="pettaway" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="pettaway"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.pettaway"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.pettaway" data-unit="%">—</output></label>
+              </div>
+            </div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="wisloski" aria-expanded="false">Braeden Wisloski</button><span class="nob-pos">WR</span><span class="nob-stat" data-draw="wi_stat" data-key="n07" data-source="news" data-field="status" data-where="key=n07">—</span><input type="range" min="0" max="100" step="1" value="50" data-wi="p.wisloski" aria-label="Braeden Wisloski, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.wisloski" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="wisloski" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="wisloski"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.wisloski"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.wisloski" data-unit="%">—</output></label>
+              </div>
+            </div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="tinilau" aria-expanded="false">Frankie Tinilau</button><span class="nob-pos">OT</span><span class="nob-stat" data-draw="wi_stat" data-key="n08" data-source="news" data-field="status" data-where="key=n08">—</span><input type="range" min="0" max="100" step="1" value="50" data-wi="p.tinilau" aria-label="Frankie Tinilau, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.tinilau" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="tinilau" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="tinilau"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.tinilau"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.tinilau" data-unit="%">—</output></label>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="nob-wihead"><span class="nob-sw" data-c="1"></span>PITT</p>
+            <div class="nob-slider nob-slider-p nob-ends"><span></span><span></span><span></span><span class="nob-ends-l"><span>0%<br>out</span><span>100%<br>plays</span></span><span></span></div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="williams" aria-expanded="false">BJ Williams</button><span class="nob-pos">RG</span><span class="nob-stat" data-draw="wi_stat" data-key="n10" data-source="news" data-field="status" data-where="key=n10">—</span><input type="range" min="0" max="100" step="1" value="10" data-wi="p.williams" aria-label="BJ Williams, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.williams" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="williams" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="williams"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.williams"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.williams" data-unit="%">—</output></label>
+              </div>
+            </div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="neal" aria-expanded="false">Isaiah Neal</button><span class="nob-pos">DE</span><span class="nob-stat" data-draw="wi_stat" data-key="n11" data-source="news" data-field="status" data-where="key=n11">—</span><input type="range" min="0" max="100" step="1" value="10" data-wi="p.neal" aria-label="Isaiah Neal, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.neal" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="neal" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="neal"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.neal"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.neal" data-unit="%">—</output></label>
+              </div>
+            </div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="moore" aria-expanded="false">Jaeden Moore</button><span class="nob-pos">DE</span><span class="nob-stat" data-draw="wi_stat" data-key="n12" data-source="news" data-field="status" data-where="key=n12">—</span><input type="range" min="0" max="100" step="1" value="10" data-wi="p.moore" aria-label="Jaeden Moore, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.moore" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="moore" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="moore"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.moore"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.moore" data-unit="%">—</output></label>
+              </div>
+            </div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="lindsey" aria-expanded="false">Cameron Lindsey</button><span class="nob-pos">LB</span><span class="nob-stat" data-draw="wi_stat" data-key="n13" data-source="news" data-field="status" data-where="key=n13">—</span><input type="range" min="0" max="100" step="1" value="0" data-wi="p.lindsey" aria-label="Cameron Lindsey, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.lindsey" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="lindsey" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="lindsey"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.lindsey"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.lindsey" data-unit="%">—</output></label>
+              </div>
+            </div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="fitzsimmons" aria-expanded="false">Sean FitzSimmons</button><span class="nob-pos">DT</span><span class="nob-stat" data-draw="wi_stat" data-key="n14" data-source="news" data-field="status" data-where="key=n14">—</span><input type="range" min="0" max="100" step="1" value="50" data-wi="p.fitzsimmons" aria-label="Sean FitzSimmons, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.fitzsimmons" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="fitzsimmons" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="fitzsimmons"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.fitzsimmons"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.fitzsimmons" data-unit="%">—</output></label>
+              </div>
+            </div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="harrison" aria-expanded="false">Shadarian Harrison</button><span class="nob-pos">CB</span><span class="nob-stat" data-draw="wi_stat" data-key="n15" data-source="news" data-field="status" data-where="key=n15">—</span><input type="range" min="0" max="100" step="1" value="50" data-wi="p.harrison" aria-label="Shadarian Harrison, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.harrison" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="harrison" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="harrison"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.harrison"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.harrison" data-unit="%">—</output></label>
+              </div>
+            </div>
+            <div class="nob-prow">
+              <div class="nob-slider nob-slider-p"><button type="button" class="nob-pname" data-wi-open="wright" aria-expanded="false">La'Vell Wright</button><span class="nob-pos">RB</span><span class="nob-stat" data-draw="wi_stat" data-key="n16" data-source="news" data-field="status" data-where="key=n16">—</span><input type="range" min="0" max="100" step="1" value="50" data-wi="p.wright" aria-label="La'Vell Wright, chance to play"><output class="nob-slider-v" data-draw="wi_val" data-of="p.wright" data-unit="%">—</output></div>
+              <div class="nob-hist" data-hist="wright" hidden>
+              <table class="nob-table nob-table-sm" data-source="player_history" data-row-key="key"><thead><tr><th data-field="season">Season</th><th data-field="team">Team</th><th data-field="line">Stats</th></tr></thead><tbody data-draw="wi_hist" data-player="wright"></tbody></table>
+              <label class="nob-slider"><span title="How much the team loses when he is out">Impact</span><input type="range" min="0" max="200" step="5" value="100" data-wi="imp.wright"><output class="nob-slider-v" data-draw="wi_val" data-of="imp.wright" data-unit="%">—</output></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nob-card" id="wi-assume">
+        <h3 class="nob-h3">Game <button type="button" class="nob-btn nob-btn-sm" data-wi-reset-card>Reset</button></h3>
+        <p class="nob-site"><b><span data-draw="val" data-source="site" data-field="venue" data-row="0">—</span></b>, <span data-draw="val" data-source="site" data-field="city" data-row="0">—</span></p>
+        <p class="nob-site nob-site-wx" id="wi-weather" title="Not in the model yet">Weather: <span data-draw="val" data-source="site" data-field="weather" data-row="0">—</span></p>
+        <p class="nob-site nob-site-mi" title="Straight-line miles from each home stadium">JMU <span data-draw="val" data-source="site" data-field="a_miles" data-row="0" data-fmt="int">—</span> mi · PITT <span data-draw="val" data-source="site" data-field="b_miles" data-row="0" data-fmt="int">—</span> mi</p>
+          <label class="nob-slider"><span title="Positive favors JMU, negative favors PITT">Site</span><input type="range" min="-3" max="3" step="0.5" value="0" data-wi="site"><output class="nob-slider-v" data-draw="wi_val" data-of="site" data-unit="%" data-sign="1">—</output></label>
+          <label class="nob-slider"><span title="How much a team varies from game to game">Game swing</span><input type="range" min="4" max="14" step="0.5" value="8.5" data-wi="swing"><output class="nob-slider-v" data-draw="wi_val" data-of="swing" data-unit="%">—</output></label>
+          <label class="nob-slider"><span>Snap clock</span><input type="range" min="26" max="38" step="0.2" value="31.8" data-wi="tempo"><output class="nob-slider-v" data-draw="wi_val" data-of="tempo" data-unit=" s">—</output></label>
+      </div>
+    </div>
+
+    <div class="nob-card" id="wi-teams">
+      <h3 class="nob-h3">Team adjustments <button type="button" class="nob-btn nob-btn-sm" data-wi-reset-card>Reset</button></h3>
+      <div class="nob-wicols">
+        <div>
+          <p class="nob-wihead"><span class="nob-sw" data-c="0"></span>JMU</p>
+          <label class="nob-slider"><span title="Boost for playing the tougher schedule">Schedule strength</span><input type="range" min="0" max="15" step="0.5" value="0" data-wi="sos.0"><output class="nob-slider-v" data-draw="wi_val" data-of="sos.0" data-unit="%" data-sign="1">—</output></label>
+          <label class="nob-slider"><span title="Scoring without the 3 most lopsided games">Blowout trim</span><input type="range" min="0" max="100" step="5" value="0" data-wi="trim.0"><output class="nob-slider-v" data-draw="wi_val" data-of="trim.0" data-unit="%">—</output></label>
+          <label class="nob-slider"><span title="Scoring over the last 5 games">Recent form</span><input type="range" min="0" max="100" step="5" value="0" data-wi="form.0"><output class="nob-slider-v" data-draw="wi_val" data-of="form.0" data-unit="%">—</output></label>
+          <label class="nob-slider"><span title="Efficiency change from coaching turnover">Staff change</span><input type="range" min="-6" max="2" step="0.5" value="0" data-wi="coach.0"><output class="nob-slider-v" data-draw="wi_val" data-of="coach.0" data-unit="%" data-sign="1">—</output></label>
+        </div>
+        <div>
+          <p class="nob-wihead"><span class="nob-sw" data-c="1"></span>PITT</p>
+          <label class="nob-slider"><span title="Boost for playing the tougher schedule">Schedule strength</span><input type="range" min="0" max="15" step="0.5" value="3.7" data-wi="sos.1"><output class="nob-slider-v" data-draw="wi_val" data-of="sos.1" data-unit="%" data-sign="1">—</output></label>
+          <label class="nob-slider"><span title="Scoring without the 3 most lopsided games">Blowout trim</span><input type="range" min="0" max="100" step="5" value="0" data-wi="trim.1"><output class="nob-slider-v" data-draw="wi_val" data-of="trim.1" data-unit="%">—</output></label>
+          <label class="nob-slider"><span title="Scoring over the last 5 games">Recent form</span><input type="range" min="0" max="100" step="5" value="0" data-wi="form.1"><output class="nob-slider-v" data-draw="wi_val" data-of="form.1" data-unit="%">—</output></label>
+          <label class="nob-slider"><span title="Efficiency change from coaching turnover">Staff change</span><input type="range" min="-6" max="2" step="0.5" value="-0.5" data-wi="coach.1"><output class="nob-slider-v" data-draw="wi_val" data-of="coach.1" data-unit="%" data-sign="1">—</output></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="nob-card" id="wi-tweaks">
+      <h3 class="nob-h3">Unit tweaks <button type="button" class="nob-btn nob-btn-sm" data-wi-reset-card>Reset</button></h3>
+      <div class="nob-wicols">
+        <div>
+          <p class="nob-wihead"><span class="nob-sw" data-c="0"></span>JMU</p>
+          <label class="nob-slider"><span>Rush offense</span><input type="range" min="-20" max="20" step="1" value="0" data-wi="tw.0.rushO"><output class="nob-slider-v" data-draw="wi_val" data-of="tw.0.rushO" data-unit="%" data-sign="1">—</output></label>
+          <label class="nob-slider"><span>Pass offense</span><input type="range" min="-20" max="20" step="1" value="0" data-wi="tw.0.passO"><output class="nob-slider-v" data-draw="wi_val" data-of="tw.0.passO" data-unit="%" data-sign="1">—</output></label>
+          <label class="nob-slider"><span>Rush defense</span><input type="range" min="-20" max="20" step="1" value="0" data-wi="tw.0.rushD"><output class="nob-slider-v" data-draw="wi_val" data-of="tw.0.rushD" data-unit="%" data-sign="1">—</output></label>
+          <label class="nob-slider"><span>Pass defense</span><input type="range" min="-20" max="20" step="1" value="0" data-wi="tw.0.passD"><output class="nob-slider-v" data-draw="wi_val" data-of="tw.0.passD" data-unit="%" data-sign="1">—</output></label>
+        </div>
+        <div>
+          <p class="nob-wihead"><span class="nob-sw" data-c="1"></span>PITT</p>
+          <label class="nob-slider"><span>Rush offense</span><input type="range" min="-20" max="20" step="1" value="0" data-wi="tw.1.rushO"><output class="nob-slider-v" data-draw="wi_val" data-of="tw.1.rushO" data-unit="%" data-sign="1">—</output></label>
+          <label class="nob-slider"><span>Pass offense</span><input type="range" min="-20" max="20" step="1" value="0" data-wi="tw.1.passO"><output class="nob-slider-v" data-draw="wi_val" data-of="tw.1.passO" data-unit="%" data-sign="1">—</output></label>
+          <label class="nob-slider"><span>Rush defense</span><input type="range" min="-20" max="20" step="1" value="0" data-wi="tw.1.rushD"><output class="nob-slider-v" data-draw="wi_val" data-of="tw.1.rushD" data-unit="%" data-sign="1">—</output></label>
+          <label class="nob-slider"><span>Pass defense</span><input type="range" min="-20" max="20" step="1" value="0" data-wi="tw.1.passD"><output class="nob-slider-v" data-draw="wi_val" data-of="tw.1.passD" data-unit="%" data-sign="1">—</output></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="nob-grid2">
+      <div class="nob-card" id="wi-dist">
+        <h3 class="nob-h3">Margin distribution</h3>
+        <p class="nob-legend"><span class="nob-sw" data-c="0"></span>JMU wins <span class="nob-sw" data-c="1"></span>PITT wins</p>
+        <div class="nob-chart nob-chart-tall dash-skeleton" data-draw="wi_chart" data-source="sim_config"></div>
+        <p class="nob-foot nob-lines"><label class="nob-inline">JMU line <input class="nob-numin" type="number" step="0.5" value="-4.5" data-wi="spread"></label> JMU covers <span data-draw="wi_num" data-k="cover_ul">—</span> · PITT covers <span data-draw="wi_num" data-k="cover_jsu">—</span></p>
+        <p class="nob-foot nob-lines"><label class="nob-inline">Total <input class="nob-numin" type="number" step="0.5" value="51.5" data-wi="total"></label> Over <span data-draw="wi_num" data-k="over">—</span> · Under <span data-draw="wi_num" data-k="under">—</span></p>
+      </div>
+      <div class="nob-card" id="wi-box">
+        <h3 class="nob-h3">Box score</h3>
+        <div class="nob-scroll">
+          <table class="nob-table">
+            <thead><tr>
+              <th>Team</th><th class="nob-r">Pts</th><th class="nob-r">Plays</th><th class="nob-r">Yds</th><th class="nob-r">Y/P</th><th class="nob-r">Rush</th><th class="nob-r">Pass</th><th class="nob-r">Sacks</th><th class="nob-r">TO</th>
+            </tr></thead>
+            <tbody data-draw="wi_box"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ODDS ============================ -->
+  <section class="nob-section" id="odds" role="tabpanel" aria-label="Odds" hidden>
+    <h2 class="nob-h2">Odds</h2>
+    <div class="nob-wibar">
+      <span class="nob-wistatus" data-draw="od_status">—</span>
+      <label class="nob-inline">JMU line <input class="nob-numin" type="number" step="0.5" value="-4.5" data-od="spread"></label>
+      <label class="nob-inline">Total <input class="nob-numin" type="number" step="0.5" value="51.5" data-od="total"></label>
+      <div class="nob-seg" role="group" aria-label="Price format">
+        <button type="button" class="nob-fmtbtn" data-fmt="american" aria-pressed="true">American</button>
+        <button type="button" class="nob-fmtbtn" data-fmt="pct" aria-pressed="false">%</button>
+      </div>
+      <span class="nob-flag"><kbd class="nob-kbd">Alt</kbd> switches</span>
+    </div>
+
+    <div class="nob-card" id="od-board" data-source="sim_config">
+      <h3 class="nob-h3">Game lines <span class="nob-flag">What-if settings</span></h3>
+      <div class="nob-scroll">
+        <table class="nob-table nob-board">
+          <thead><tr><th>Team</th><th>Spread</th><th>Total</th><th>Moneyline</th></tr></thead>
+          <tbody data-draw="od_board"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="nob-grid2">
+      <div class="nob-card" id="od-spreads">
+        <h3 class="nob-h3">Alt spreads</h3>
+        <div class="nob-scroll">
+          <table class="nob-table nob-cmp nob-odds">
+            <thead><tr><th>JMU</th><th class="nob-r">Price</th><th>PITT</th><th class="nob-r">Price</th></tr></thead>
+            <tbody data-draw="od_spreads"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="nob-card" id="od-totals">
+        <h3 class="nob-h3">Alt totals</h3>
+        <div class="nob-scroll">
+          <table class="nob-table nob-cmp nob-odds">
+            <thead><tr><th>Line</th><th class="nob-r">Over</th><th class="nob-r">Under</th></tr></thead>
+            <tbody data-draw="od_totals"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="nob-grid2">
+      <div class="nob-card" id="od-team-ul">
+        <h3 class="nob-h3">JMU team total</h3>
+        <div class="nob-scroll">
+          <table class="nob-table nob-cmp nob-odds">
+            <thead><tr><th>Line</th><th class="nob-r">Over</th><th class="nob-r">Under</th></tr></thead>
+            <tbody data-draw="od_team" data-team="0"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="nob-card" id="od-team-jsu">
+        <h3 class="nob-h3">PITT team total</h3>
+        <div class="nob-scroll">
+          <table class="nob-table nob-cmp nob-odds">
+            <thead><tr><th>Line</th><th class="nob-r">Over</th><th class="nob-r">Under</th></tr></thead>
+            <tbody data-draw="od_team" data-team="1"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="nob-grid2">
+      <div class="nob-card" id="od-margin">
+        <h3 class="nob-h3">Winning margin</h3>
+        <div class="nob-scroll">
+          <table class="nob-table nob-cmp nob-odds">
+            <thead><tr><th>Margin</th><th class="nob-r">JMU</th><th class="nob-r">PITT</th></tr></thead>
+            <tbody data-draw="od_margin"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="nob-card" id="od-ot">
+        <h3 class="nob-h3">Overtime</h3>
+        <div class="nob-scroll">
+          <table class="nob-table nob-cmp nob-odds">
+            <thead><tr><th>Overtime</th><th class="nob-r">Price</th></tr></thead>
+            <tbody data-draw="od_ot"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FIELD ============================ -->
+  <section class="nob-section" id="field" role="tabpanel" aria-label="Field" hidden>
+    <h2 class="nob-h2">Field</h2>
+    <div class="nob-card" id="fd-scores">
+      <h3 class="nob-h3">Most common scores <span class="nob-flag">What-if settings</span></h3>
+      <div class="nob-chips" data-draw="fd_scores" data-source="sim_config"></div>
+    </div>
+
+    <div class="nob-card" id="fd-game">
+      <div class="nob-cardhead">
+        <h3 class="nob-h3">Drive chart</h3>
+        <p class="nob-legend nob-keys"><span class="nob-key nob-key-run"></span>Run <span class="nob-key nob-key-pass"></span>Pass <span class="nob-key nob-key-loss"></span>Loss <span class="nob-key nob-key-pen"></span>Penalty</p>
+      </div>
+      <div class="nob-scroll">
+        <table class="nob-table nob-cmp nob-linescore">
+          <thead><tr><th>Team</th><th class="nob-r">1</th><th class="nob-r">2</th><th class="nob-r">3</th><th class="nob-r">4</th><th class="nob-r">OT</th><th class="nob-r">F</th></tr></thead>
+          <tbody data-draw="fd_line"></tbody>
+        </table>
+      </div>
+      <div class="nob-chart nob-field dash-skeleton" data-draw="fd_field" data-source="sim_config"></div>
+    </div>
+
+    <details class="nob-card nob-details" id="fd-drives">
+      <summary class="nob-h3 nob-sum">Drive list</summary>
+      <div class="nob-scroll">
+        <table class="nob-table">
+          <thead><tr><th>#</th><th>Team</th><th>Qtr</th><th class="nob-r">Time</th><th>Start</th><th class="nob-r">Plays</th><th class="nob-r">Yds</th><th>Result</th><th class="nob-r">Score</th></tr></thead>
+          <tbody data-draw="fd_drives"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============================ RATINGS ============================ -->
+  <section class="nob-section" id="ratings" role="tabpanel" aria-label="Ratings" hidden>
+    <h2 class="nob-h2">Ratings</h2>
+    <div class="nob-card" id="card-units" data-embeddable>
+      <h3 class="nob-h3">Unit ratings</h3>
+      <p class="nob-legend"><span class="nob-dot nob-dot-open"></span>Season <span class="nob-dot nob-dot-solid"></span>Today</p>
+      <div class="nob-chart dash-skeleton" data-draw="chart_units" data-source="units"></div>
+      <div class="nob-scroll">
+        <table class="nob-table" data-source="units" data-row-key="key">
+          <thead><tr>
+            <th data-field="team">Team</th>
+            <th data-field="lineup">Lineup</th>
+            <th class="nob-r" data-field="rush_off">Rush O</th>
+            <th class="nob-r" data-field="pass_off">Pass O</th>
+            <th class="nob-r" data-field="offense">Off</th>
+            <th class="nob-r" data-field="rush_def">Rush D</th>
+            <th class="nob-r" data-field="pass_def">Pass D</th>
+            <th class="nob-r" data-field="defense">Def</th>
+          </tr></thead>
+          <tbody data-draw="t_units"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="nob-filter">
+      <div class="nob-seg" role="group" aria-label="Team shown in the player tables">
+        <button type="button" class="nob-segbtn" data-team="" aria-pressed="true">Both</button>
+        <button type="button" class="nob-segbtn" data-team="James Madison" aria-pressed="false">JMU</button>
+        <button type="button" class="nob-segbtn" data-team="Pittsburgh" aria-pressed="false">PITT</button>
+      </div>
+    </div>
+
+    <div class="nob-card" id="card-qbs" data-embeddable>
+      <h3 class="nob-h3">Quarterbacks</h3>
+      <div class="nob-scroll">
+        <table class="nob-table" data-source="qbs" data-row-key="key">
+          <thead><tr>
+            <th data-field="qb">QB</th>
+            <th data-field="team">Team</th>
+            <th data-field="status">Status</th>
+            <th data-field="reason">Reason</th>
+            <th class="nob-r" data-field="comp_pct">Cmp %</th>
+            <th class="nob-r" data-field="yds_per_comp">Yds/cmp</th>
+            <th class="nob-r" data-field="int_pct">INT %</th>
+            <th class="nob-r" data-field="sack_pct">Sack %</th>
+            <th class="nob-r" data-field="scramble_pct">Scr %</th>
+            <th class="nob-r" data-field="anya">ANY/A</th>
+            <th class="nob-r" data-field="grade">Grade</th>
+          </tr></thead>
+          <tbody data-draw="t_qbs"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="nob-card" id="card-rushers" data-embeddable>
+      <h3 class="nob-h3">Ball carriers</h3>
+      <div class="nob-scroll">
+        <table class="nob-table" data-source="rushers" data-row-key="key">
+          <thead><tr>
+            <th data-field="player">Player</th>
+            <th data-field="team">Team</th>
+            <th data-field="status">Status</th>
+            <th data-field="reason">Reason</th>
+            <th class="nob-r" data-field="carries">Car</th>
+            <th class="nob-r" data-field="yards">Yds</th>
+            <th class="nob-r" data-field="ypc">YPC</th>
+            <th class="nob-r" data-field="reg_ypc">Adj YPC</th>
+            <th class="nob-r" data-field="grade">Grade</th>
+            <th class="nob-r" data-field="bowl_share_pct">Share %</th>
+          </tr></thead>
+          <tbody data-draw="t_rushers"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="nob-card" id="card-receivers" data-embeddable>
+      <h3 class="nob-h3">Receivers</h3>
+      <div class="nob-scroll">
+        <table class="nob-table" data-source="receivers" data-row-key="key">
+          <thead><tr>
+            <th data-field="player">Player</th>
+            <th data-field="team">Team</th>
+            <th data-field="status">Status</th>
+            <th data-field="reason">Reason</th>
+            <th class="nob-r" data-field="rec">Rec</th>
+            <th class="nob-r" data-field="yards">Yds</th>
+            <th class="nob-r" data-field="ypr">Y/R</th>
+            <th class="nob-r" data-field="yard_share_pct">Yd share %</th>
+          </tr></thead>
+          <tbody data-draw="t_receivers"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="nob-card" id="card-defenders" data-embeddable>
+      <h3 class="nob-h3">Defenders <span class="nob-flag">top 12 by sacks, PD and INT; tackles not in the data</span></h3>
+      <div class="nob-scroll">
+        <table class="nob-table" data-source="defenders" data-row-key="key">
+          <thead><tr>
+            <th data-field="player">Player</th>
+            <th data-field="team">Team</th>
+            <th data-field="pos">Pos</th>
+            <th data-field="status">Status</th>
+            <th data-field="reason">Reason</th>
+            <th class="nob-r" data-field="tackles">Tkl</th>
+            <th class="nob-r" data-field="sacks">Sacks</th>
+            <th class="nob-r" data-field="pd">PBU</th>
+            <th class="nob-r" data-field="ints">INT</th>
+            <th class="nob-r" data-field="prod_index">Index</th>
+          </tr></thead>
+          <tbody data-draw="t_defenders"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ INPUTS ============================ -->
+  <section class="nob-section" id="inputs" role="tabpanel" aria-label="Inputs" hidden>
+    <h2 class="nob-h2">Inputs</h2>
+    <div class="nob-grid2">
+      <div class="nob-card" id="card-in-matchup" data-embeddable>
+        <h3 class="nob-h3">Matchup</h3>
+        <div class="nob-scroll">
+          <table class="nob-table nob-cmp" data-source="in_matchup" data-row-key="key">
+            <thead><tr>
+              <th data-field="stat">Stat</th>
+              <th class="nob-r" data-field="a"><span class="nob-sw" data-c="0"></span>JMU</th>
+              <th class="nob-r" data-field="b"><span class="nob-sw" data-c="1"></span>PITT</th>
+            </tr></thead>
+            <tbody data-draw="t_in_matchup"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="nob-card" id="card-in-rates" data-embeddable>
+        <div class="nob-cardhead">
+          <h3 class="nob-h3">Team rates</h3>
+          <div class="nob-seg" role="group" aria-label="Lineup shown in team rates">
+            <button type="button" class="nob-linbtn" data-lineup="Today" aria-pressed="true">Today</button>
+            <button type="button" class="nob-linbtn" data-lineup="Season" aria-pressed="false">Season</button>
+          </div>
+        </div>
+        <div class="nob-scroll">
+          <table class="nob-table nob-cmp" data-source="in_rates" data-row-key="key">
+            <thead><tr>
+              <th data-field="stat">Stat</th>
+              <th class="nob-r" data-field="a"><span class="nob-sw" data-c="0"></span>JMU</th>
+              <th class="nob-r" data-field="b"><span class="nob-sw" data-c="1"></span>PITT</th>
+              <th class="nob-r" data-field="fbs">FBS</th>
+            </tr></thead>
+            <tbody data-draw="t_in_rates"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="nob-grid2">
+      <div class="nob-card" id="card-in-stats" data-embeddable>
+        <h3 class="nob-h3">Season totals <span class="nob-flag">* estimated</span></h3>
+        <div class="nob-scroll">
+          <table class="nob-table nob-cmp" data-source="in_stats" data-row-key="key">
+            <thead><tr>
+              <th data-field="stat">Stat</th>
+              <th class="nob-r" data-field="a"><span class="nob-sw" data-c="0"></span>JMU</th>
+              <th class="nob-r" data-field="b"><span class="nob-sw" data-c="1"></span>PITT</th>
+            </tr></thead>
+            <tbody data-draw="t_in_stats"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="nob-stack">
+        <div class="nob-card" id="card-assumptions" data-embeddable>
+          <h3 class="nob-h3">Assumptions</h3>
+          <div class="nob-scroll">
+            <table class="nob-table nob-cmp" data-source="assumptions" data-row-key="key">
+              <thead><tr>
+                <th data-field="setting">Setting</th>
+                <th class="nob-r" data-field="value">Value</th>
+              </tr></thead>
+              <tbody data-draw="t_assumptions"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <details class="nob-card nob-details" id="card-in-engine">
+          <summary class="nob-h3 nob-sum">Engine settings</summary>
+          <div class="nob-scroll">
+            <table class="nob-table nob-cmp" id="tbl-engine-team" data-source="in_engine_team" data-row-key="key">
+              <thead><tr>
+                <th data-field="setting">By team</th>
+                <th class="nob-r" data-field="a">JMU</th>
+                <th class="nob-r" data-field="b">PITT</th>
+                <th class="nob-r" data-field="fbs">FBS</th>
+              </tr></thead>
+              <tbody data-draw="t_in_engine_team"></tbody>
+            </table>
+            <table class="nob-table nob-cmp nob-table-gap" data-source="in_engine" data-row-key="key">
+              <thead><tr>
+                <th data-field="setting">Both teams</th>
+                <th class="nob-r" data-field="value">Value</th>
+              </tr></thead>
+              <tbody data-draw="t_in_engine"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ NEWS ============================ -->
+  <section class="nob-section" id="news" role="tabpanel" aria-label="News" hidden>
+    <h2 class="nob-h2">News</h2>
+    <div class="nob-kpis">
+      <div class="nob-card nob-kpi" id="news-ul" data-embeddable>
+        <p class="nob-kpi-label">James Madison</p>
+        <p class="nob-count"><span class="nob-count-num" data-draw="val" data-source="news_counts" data-field="out" data-where="team=James Madison" data-fmt="int">—</span> out · <span class="nob-count-num" data-draw="val" data-source="news_counts" data-field="uncertain" data-where="team=James Madison" data-fmt="int">—</span> uncertain · <span class="nob-count-num" data-draw="val" data-source="news_counts" data-field="changed" data-where="team=James Madison" data-fmt="int">—</span> changed</p>
+      </div>
+      <div class="nob-card nob-kpi" id="news-jsu" data-embeddable>
+        <p class="nob-kpi-label">Pittsburgh</p>
+        <p class="nob-count"><span class="nob-count-num" data-draw="val" data-source="news_counts" data-field="out" data-where="team=Pittsburgh" data-fmt="int">—</span> out · <span class="nob-count-num" data-draw="val" data-source="news_counts" data-field="uncertain" data-where="team=Pittsburgh" data-fmt="int">—</span> uncertain · <span class="nob-count-num" data-draw="val" data-source="news_counts" data-field="changed" data-where="team=Pittsburgh" data-fmt="int">—</span> changed</p>
+      </div>
+    </div>
+
+    <div class="nob-filter">
+      <div class="nob-seg" role="group" aria-label="Team shown in the news tables">
+        <button type="button" class="nob-segbtn" data-team="" aria-pressed="true">Both</button>
+        <button type="button" class="nob-segbtn" data-team="James Madison" aria-pressed="false">JMU</button>
+        <button type="button" class="nob-segbtn" data-team="Pittsburgh" aria-pressed="false">PITT</button>
+      </div>
+    </div>
+
+    <div class="nob-card" id="card-news" data-embeddable>
+      <h3 class="nob-h3">Availability <span class="nob-flag">as of 2:40 AM ET</span></h3>
+      <div class="nob-scroll">
+        <table class="nob-table nob-table-news" data-source="news" data-row-key="key">
+          <thead><tr>
+            <th data-field="team">Team</th>
+            <th data-field="player">Player</th>
+            <th data-field="pos">Pos</th>
+            <th data-field="status">Status</th>
+            <th data-field="changed">Changed</th>
+            <th data-field="detail">Detail</th>
+            <th data-field="source">Source</th>
+          </tr></thead>
+          <tbody data-draw="t_news"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="nob-card" id="card-coaching" data-embeddable>
+      <h3 class="nob-h3">Coaching</h3>
+      <div class="nob-scroll">
+        <table class="nob-table" data-source="coaching" data-row-key="key">
+          <thead><tr>
+            <th data-field="team">Team</th>
+            <th data-field="coach">Coach</th>
+            <th data-field="role">Role</th>
+            <th data-field="change">Change</th>
+            <th data-field="bowl">Bowl</th>
+            <th data-field="source">Source</th>
+          </tr></thead>
+          <tbody data-draw="t_coaching"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ METHOD ============================ -->
+  <section class="nob-section" id="method" role="tabpanel" aria-label="Method" hidden>
+    <h2 class="nob-h2">Method</h2>
+    <div class="nob-card" id="card-calibration" data-embeddable>
+      <h3 class="nob-h3">Calibration <span class="nob-flag">per game</span></h3>
+      <div class="nob-scroll">
+        <table class="nob-table" data-source="calibration" data-row-key="key">
+          <thead><tr>
+            <th data-field="team">Team</th>
+            <th data-field="measure">Measure</th>
+            <th class="nob-r" data-field="model">Model</th>
+            <th class="nob-r" data-field="actual">Actual</th>
+            <th class="nob-r" data-field="diff">Diff</th>
+          </tr></thead>
+          <tbody data-draw="t_calibration"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="nob-foot">Stats: <a class="nob-link" href="https://github.com/sportsdataverse/cfbfastR-data" target="_blank" rel="noopener">Play-by-play data (cfbfastR)</a> · <a class="nob-link" href="https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/" target="_blank" rel="noopener">SBR</a> · <a class="nob-link" href="https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/" target="_blank" rel="noopener">SBD</a></p>
+  </section>
+</div>
+
+</div></main>
+<footer class="site-foot">Pre-game snapshots. Not updated during games.</footer>
+<script>window.SITE = {"game": "fenway-bowl", "datasets": ["assumptions", "box", "calibration", "coaching", "defenders", "headline", "in_engine", "in_engine_team", "in_matchup", "in_rates", "in_stats", "margin_dist", "news", "outcomes", "player_history", "qbs", "receivers", "rushers", "scenarios", "sensitivity", "sim_config", "sim_summary", "site", "total_dist", "units"], "scripts": ["game.js", "app.js", "sim.js", "whatif.js"], "v": "20261224080558"};</script>
+<script src="../../assets/d3.min.js"></script>
+<script src="../../assets/runtime.js?v=20261224080558"></script>
+</body>
+</html>

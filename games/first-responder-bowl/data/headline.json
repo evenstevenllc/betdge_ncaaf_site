@@ -1,0 +1,1 @@
+{"rows":[{"key":"win","metric":"MEM win %","simulator":64.3,"market":74.5,"gap":-10.2},{"key":"bwin","metric":"LT win %","simulator":35.7,"market":25.5,"gap":10.2},{"key":"spread","metric":"MEM margin","simulator":7.0,"market":8.5,"gap":-1.5},{"key":"total","metric":"Total","simulator":60.3,"market":55.5,"gap":4.8}]}
