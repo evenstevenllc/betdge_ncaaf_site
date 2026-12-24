@@ -78,6 +78,13 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .bk-team b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bk-abbr { display: none; }
 .bk-colhead { white-space: nowrap; }
+.bk-sw-a { background: var(--ta); } .bk-sw-b { background: var(--tb); }
+@media (prefers-color-scheme: dark) { .bk-sw-a { background: var(--tad); } .bk-sw-b { background: var(--tbd); } }
+.bk-cell-off b { color: var(--color-fg-muted); font-weight: 500; }
+.stub-title { margin: 8px 0 4px; font-size: var(--cds-font-size-title); font-weight: 700; letter-spacing: -0.02em; }
+.stub-kicker { margin: 0 0 16px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.stub-card { background: var(--color-panel); border-radius: 12px; padding: 16px; } .stub-card p { margin: 0 0 6px; } .stub-teams { display: flex; align-items: center; gap: 8px; font-weight: 600; } .stub-teams .bk-sw + * { margin: 0; }
+.stub-note { color: var(--color-fg-muted); }
 .bk-sw { flex: none; width: 10px; height: 10px; border-radius: 3px; }
 .bk-pts { padding: 0 6px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .bk-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 46px; padding: 4px 2px; background: var(--color-bg); border-radius: 8px; font-variant-numeric: tabular-nums; }
