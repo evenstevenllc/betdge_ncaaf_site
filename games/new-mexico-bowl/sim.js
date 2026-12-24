@@ -190,10 +190,14 @@
       if (half === 2 && clock <= 1200 && diff <= -14 && dist <= 5 && ytg <= 65) return 'go';
       // ENGINE2: by field position, then by distance, the chance an average team goes for it
       const T = E.GO_TABLE || [[35, [[1, 0.55], [2, 0.30]], 'fg'], [45, [[3, 0.70], [6, 0.30]], 'punt'], [60, [[1, 0.60], [2, 0.35], [4, 0.10]], 'punt'], [80, [[1, 0.25]], 'punt']];
-      const gg = (E.GO_BASE || 1) * g;
+      const gg = (E.GO_BASE || 1) * g, th = m[pos].go_odds;      // th: this team on 4th and 1-4 against an average team, as an odds factor
       for (const [ymax, steps, alt] of T) {
         if (ytg <= ymax) {
-          for (const [dmax, pGo] of steps) if (dist <= dmax) return x < Math.min(0.95, pGo * gg) ? 'go' : alt;
+          for (const [dmax, p0] of steps) if (dist <= dmax) {
+            if (th == null) return x < Math.min(0.95, p0 * gg) ? 'go' : alt;
+            const pGo = dist <= 4 ? p0 * th / (1 - p0 + p0 * th) : p0;      // 4th and 5+ stays at the FBS rate
+            return x < Math.min(0.99, pGo * gg) ? 'go' : alt;
+          }
           return alt;
         }
       }
