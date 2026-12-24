@@ -195,8 +195,16 @@
         if (ytg <= ymax) {
           for (const [dmax, p0] of steps) if (dist <= dmax) {
             if (th == null) return x < Math.min(0.95, p0 * gg) ? 'go' : alt;
-            const pGo = dist <= 4 ? p0 * th / (1 - p0 + p0 * th) : p0;      // 4th and 5+ stays at the FBS rate
-            return x < Math.min(0.99, pGo * gg) ? 'go' : alt;
+            const kf = m[pos].fg_mult || 1; let pGo = p0;
+            if (ytg >= 21 && ytg <= 35 && kf !== 1) {      // a 38-52 yard field goal is the other choice: the weaker the kicker, the more a team goes
+              const f = Math.exp((dist <= 5 ? (E.GO_K_SHORT || 0) : (E.GO_K_LONG || 0)) * (kf - 1)); pGo = pGo * f / (1 - pGo + pGo * f);
+            }
+            if (dist <= 4) pGo = pGo * th / (1 - pGo + pGo * th);      // the team's own habit; 4th and 5+ has none
+            if (x < Math.min(0.99, pGo * gg)) return 'go';
+            const kick = ytg + 17;                          // not going: kick or punt, by distance and kicker
+            if (kick <= 44) return 'fg';
+            if (kick >= 64) return 'punt';
+            return r.u() < 1 / (1 + Math.exp((kick - (E.KICK_MID || 53.8) - (E.KICK_K || 0) * (kf - 1)) / (E.KICK_SCALE || 1.27))) ? 'fg' : 'punt';
           }
           return alt;
         }
@@ -217,7 +225,7 @@
       const diff = score[kicker] - score[rec];
       if (half === 2 && clock <= 240 && diff >= -16 && diff < 0) return r.u() < 0.15 ? [kicker, 53, 3] : [rec, 52, 3];
       if (r.u() < (m[kicker].touchback != null ? m[kicker].touchback : (E.TOUCHBACK || 0.55))) return [rec, 75, 0];
-      if (r.u() < 0.006) { score[rec] += 7; if (log) log.push(['T', rec, 7, 'kr', half, clock]); return kickoff(rec, clock, half); }
+      if (r.u() < (E.KR_TD != null ? E.KR_TD : 0.006)) { score[rec] += 7; if (log) log.push(['T', rec, 7, 'kr', half, clock]); return kickoff(rec, clock, half); }
       return [rec, Math.round(100 - clamp(r.gauss(25.5, 8), 8, 60)), 6];
     };
     const punt = (pos, ytg) => {
@@ -276,6 +284,12 @@
           if (choice === 'punt') {
             clock -= 8;
             if (log) log.push(['P', pos, ytg]);
+            if (E.PUNT_TD && r.u() < E.PUNT_TD) {          // returned or blocked for a touchdown
+              afterTd(1 - pos, clock, half, 'punt');
+              k = kickoff(1 - pos, clock, half); pos = k[0]; ytg = k[1]; clock -= k[2];
+              down = 1; newDrive = true;
+              continue;
+            }
             ytg = punt(pos, ytg);
             pos = 1 - pos; down = 1; newDrive = true;
             continue;
